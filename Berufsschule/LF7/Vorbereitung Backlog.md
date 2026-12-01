@@ -2,15 +2,16 @@
 
 ## 1. Die wichtigsten Normen und Richtlinien
 
-| Norm / Richtlinie | Inhalt | Bezug zur Klimaüberwachung |
-|---|---|---|
-| **DIN EN 50600-2-3:2019-08** (VDE 0801-600-2-3) | Europäische Rechenzentrumsnorm, Teil „Regelung der Umgebungsbedingungen“ | Regelt Temperatur, Luftfeuchte, Luftströmung, Staubpartikel und Vibration sowie die zugehörige Überwachung. Für Deutschland die zentrale Norm. |
-| **ISO/IEC 22237-4** | Internationales Gegenstück zur EN 50600-2-3 (Klimatisierung im Rechenzentrum) | Gleicher Inhalt in der ISO-Fassung |
-| **ASHRAE TC 9.9 „Thermal Guidelines for Data Processing Environments“** (5. Ausgabe, 2021) | US-Richtlinie und weltweiter Industriestandard für Grenzwerte | Liefert die konkreten Zahlen (siehe unten). Hersteller und die EN 50600 berufen sich darauf. |
-| **BSI IT-Grundschutz, Baustein INF.2** „Rechenzentrum sowie Serverraum“ (und **INF.5** für Technikräume) | Sicherheitsanforderungen | Fordert Klimatisierung, Überwachung von Temperatur und Feuchte sowie Alarmierung bei Grenzwertverletzung |
-| **ISO/IEC 27001:2022, Anhang A 7.5 / A 7.11** | Informationssicherheit | Schutz vor Umweltbedrohungen und Absicherung der Versorgungseinrichtungen, wozu auch die Klimatechnik gehört |
-| **VDI 2054** | Raumlufttechnik für Räume der Datenverarbeitung | Planung und Betrieb der Klimaanlage |
-| **DIN EN 50600-4-x** (z. B. 4-2 PUE, 4-7 Kühleffizienz) | Kennzahlen (KPIs) | Effizienz der Kühlung messen |
+| Norm / Richtlinie                                                                                        | Inhalt                                                                        | Bezug zur Klimaüberwachung                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **DIN EN 50600-2-3:2019-08** (VDE 0801-600-2-3)                                                          | Europäische Rechenzentrumsnorm, Teil „Regelung der Umgebungsbedingungen“      | Regelt Temperatur, Luftfeuchte, Luftströmung, Staubpartikel und Vibration sowie die zugehörige Überwachung. Für Deutschland die zentrale Norm. |
+| **ISO/IEC 22237-4**                                                                                      | Internationales Gegenstück zur EN 50600-2-3 (Klimatisierung im Rechenzentrum) | Gleicher Inhalt in der ISO-Fassung                                                                                                             |
+| **ASHRAE TC 9.9 „Thermal Guidelines for Data Processing Environments“** (5. Ausgabe, 2021)               | US-Richtlinie und weltweiter Industriestandard für Grenzwerte                 | Liefert die konkreten Zahlen (siehe unten). Hersteller und die EN 50600 berufen sich darauf.                                                   |
+| **BSI IT-Grundschutz, Baustein INF.2** „Rechenzentrum sowie Serverraum“ (und **INF.5** für Technikräume) | Sicherheitsanforderungen                                                      | Fordert Klimatisierung, Überwachung von Temperatur und Feuchte sowie Alarmierung bei Grenzwertverletzung                                       |
+| **ISO/IEC 27001:2022, Anhang A 7.5 / A 7.11**                                                            | Informationssicherheit                                                        | Schutz vor Umweltbedrohungen und Absicherung der Versorgungseinrichtungen, wozu auch die Klimatechnik gehört                                   |
+| **VDI 2054**                                                                                             | Raumlufttechnik für Räume der Datenverarbeitung                               | Planung und Betrieb der Klimaanlage                                                                                                            |
+| **DIN EN 50600-4-x** (z. B. 4-2 PUE, 4-7 Kühleffizienz)                                                  | Kennzahlen (KPIs)                                                             | Effizienz der Kühlung messen                                                                                                                   |
+
 
 ## 2. Typische Grenzwerte nach ASHRAE (gemessen an der Zuluft vor dem Server)
 
