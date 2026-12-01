@@ -18,7 +18,7 @@ Client-Adressen:
 Wir haben eine physikalische Schnittstelle am Router:
 fa0/0 
 
-Und erschaffen drei virtuelle Schnittstellen am Router:
+	Und erschaffen drei virtuelle Schnittstellen am Router:
 fa0/0.10 
 fa0/0.20
 fa0/0.30
@@ -89,6 +89,9 @@ Router(config)#exit
 Router#write memory
 
 ```
+
+
+no ip address -> IPs löschen beim Switch 
 
 
 

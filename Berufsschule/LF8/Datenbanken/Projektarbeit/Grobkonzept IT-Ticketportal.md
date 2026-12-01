@@ -1,24 +1,17 @@
 # Grobkonzept: IT-Ticketportal
 
-> Zusammenfassung und Überarbeitung der Notizen aus [[Planung]].
-> Gliederung nach den Phasen der Projektarbeit: **1. Informieren → 2. Planen → 3. Entscheiden**.
-> Abschnitte mit ✏️ markieren Korrekturen bzw. Ergänzungen gegenüber den ursprünglichen Notizen.
-
 ---
-
-## 1 · Informieren – Problembeschreibung und Anforderungen
-
 ### Welches Problem soll die Datenbank lösen?
 Unsere IT-Abteilung bekommt derzeit alle Anliegen per E-Mail. Dadurch gehen viele Anfragen unter, es ist nicht klar, wer was bearbeitet, wie dringend etwas ist und wie der aktuelle Stand ist. Auswertungen (z. B. „Wie viele Tickets sind offen?“) sind praktisch unmöglich.
 
 **Ziel:** Ein zentrales IT-Ticketportal, in dem jedes Anliegen als Ticket erfasst, einer Kategorie und Priorität zugeordnet, einem IT-Mitarbeiter zugewiesen und bis zum Abschluss nachverfolgt wird.
 
 ### Wer nutzt die Datenbank?
-| Nutzergruppe | Aufgabe im System |
-| --- | --- |
-| **Mitarbeiter** (Melder) | erstellen Tickets und sehen den Status ihrer eigenen Tickets |
+| Nutzergruppe                    | Aufgabe im System                                                     |
+| ------------------------------- | --------------------------------------------------------------------- |
+| **Mitarbeiter** (Melder)        | erstellen Tickets und sehen den Status ihrer eigenen Tickets          |
 | **IT-Mitarbeiter** (Bearbeiter) | übernehmen Tickets, ändern Status/Priorität, dokumentieren die Lösung |
-| **Administrator** | verwaltet Benutzer, Rollen und Stammdaten (Kategorien, Prioritäten …) |
+| **Administrator**               | verwaltet Benutzer, Rollen und Stammdaten (Kategorien, Prioritäten …) |
 
 ### Welche Daten liegen vor, welche werden zusätzlich benötigt?
 - **Vorhanden** (bisher in E-Mails): Absender, Betreff, Beschreibung des Problems, Datum.
@@ -50,7 +43,6 @@ Unsere IT-Abteilung bekommt derzeit alle Anliegen per E-Mail. Dadurch gehen viel
 | Tabellenname `user`                          | in vielen DBMS reserviertes Wort                                                                          | Tabelle heißt `users`                                                                                        |
 | `short_information` / `information`          | unklare Bezeichnung                                                                                       | `title` / `description`                                                                                      |
 | —                                            | Ticket hat keinen Zeitbezug                                                                               | `created_at`, `updated_at`, `closed_at` ergänzt                                                              |
-
 ### Tabellen, Attribute und Datentypen
 
 **PK** = Primärschlüssel, **FK** = Fremdschlüssel
