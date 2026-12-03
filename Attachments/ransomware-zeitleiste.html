@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ransomware-Vorfall Muster GmbH – Zeitleiste</title>
+<style>
+  :root{
+    --ink:#1b2333; --muted:#5b6475; --line:#d9dde5; --bg:#f4f5f8; --card:#fff;
+    --attack:#b3261e; --attack-soft:#fbeceb; --fix:#1f7a4d; --fix-soft:#e7f4ec;
+    --accent:#1f3b73;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+  .toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;background:var(--ink);color:#fff}
+  .toolbar button{font:inherit;font-size:14px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
+  .toolbar button:hover{background:#ffffff2a}
+  .toolbar button.on{background:#fff;color:var(--ink)}
+  .toolbar .spacer{flex:1}
+  .toolbar .status{font-size:13px;opacity:.75}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px;text-align:center}
+  .timer.warn{color:#ffb347}.timer.over{color:#ff6b6b}
+
+  main{max-width:1400px;margin:0 auto;padding:24px 20px 40px}
+  header h1{margin:0 0 4px;font-size:26px}
+  header .sub{margin:0;color:var(--muted)}
+  header .meta{margin-top:8px;font-size:14px;color:var(--muted)}
+
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
+  .timeline::before{content:"";position:absolute;left:2%;right:2%;top:17px;height:4px;background:linear-gradient(90deg,var(--attack),var(--attack) 78%,var(--fix));border-radius:2px}
+  .step{position:relative;display:flex;flex-direction:column}
+  .dot{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;background:var(--attack);color:#fff;display:grid;place-items:center;font-weight:700;margin:0 auto 10px;box-shadow:0 0 0 5px var(--bg)}
+  .step:last-child .dot{background:var(--fix)}
+  .card{flex:1;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--attack);border-radius:8px;padding:12px 14px}
+  .step:last-child .card{border-top-color:var(--fix)}
+  .when{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--attack)}
+  .step:last-child .when{color:var(--fix)}
+  .card h2{font-size:18px;margin:2px 0 8px}
+  .text{font-size:14px;margin:0 0 10px;flex:1}
+  .measure{background:var(--fix-soft);border-left:4px solid var(--fix);border-radius:4px;padding:8px 10px;font-size:13.5px}
+  .measure .lbl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fix);margin-bottom:2px}
+  .owner{margin-top:8px;font-size:12px;color:var(--muted)}
+
+  .review{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px}
+  .review .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;color:var(--muted)}
+  .badge{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .badge[data-state="ok"]{background:var(--fix-soft);border-color:var(--fix);color:var(--fix)}
+  .badge[data-state="rework"]{background:var(--attack-soft);border-color:var(--attack);color:var(--attack)}
+  .note{min-height:1.4em;color:var(--ink)}
+
+  footer{margin-top:24px;font-size:13px;color:var(--muted)}
+  footer h3{margin:0 0 4px;font-size:14px;color:var(--ink)}
+
+  [contenteditable="true"]{outline:1px dashed transparent;border-radius:3px;transition:outline-color .15s,background .15s}
+  body.editing [contenteditable="true"]{outline-color:#b8c2d6;cursor:text}
+  body.editing [contenteditable="true"]:hover{background:#fffbe6}
+  [contenteditable="true"]:focus{outline:2px solid var(--accent)!important;background:#fffbe6}
+  [contenteditable="true"]:empty::before{content:attr(data-ph);color:#a0a7b4}
+
+  body.hide-review .review{display:none}
+
+  @media (max-width:980px){
+    .timeline{grid-template-columns:1fr}
+    .timeline::before{left:17px;right:auto;top:0;bottom:0;width:4px;height:auto}
+    .step{flex-direction:row;gap:12px}
+    .dot{margin:0;flex:none}
+  }
+  @media print{
+    @page{size:A4 landscape;margin:10mm}
+    body{background:#fff}
+    .toolbar{display:none}
+    main{padding:0;max-width:none}
+    header h1{font-size:20px}
+    .timeline{grid-template-columns:repeat(5,1fr)!important;gap:8px;margin-top:16px}
+    .timeline::before{left:2%;right:2%;top:17px;bottom:auto;width:auto;height:4px}
+    .step{flex-direction:column!important}
+    .dot{margin:0 auto 8px!important;box-shadow:0 0 0 5px #fff}
+    .card{padding:8px 10px}
+    .card h2{font-size:15px}.text{font-size:11.5px}.measure{font-size:11px}
+    .review{display:none}
+    [contenteditable]{outline:none!important;background:none!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body class="editing">
+
+<div class="toolbar">
+  <button id="btnEdit" class="on" title="Bearbeitungsmodus ein/aus">✎ Bearbeiten</button>
+  <button id="btnReview" class="on" title="Prüffelder ein-/ausblenden">☑ Prüfrunde</button>
+  <button id="btnSave" title="Aktuellen Stand als HTML-Datei herunterladen">⬇ Als HTML speichern</button>
+  <button id="btnPrint" title="Als eine Seite drucken oder als PDF speichern">🖨 Drucken / PDF</button>
+  <button id="btnReset" title="Alle Änderungen verwerfen">↺ Zurücksetzen</button>
+  <span class="spacer"></span>
+  <span class="status" id="status">Änderungen werden im Browser gespeichert</span>
+  <button id="btnTimer" title="3-Minuten-Timer für die Vorstellung">▶ Timer</button>
+  <span class="timer" id="timer">3:00</span>
+</div>
+
+<main>
+  <header>
+    <h1 contenteditable="true" data-id="title">Ransomware-Vorfall bei der Muster GmbH</h1>
+    <p class="sub" contenteditable="true" data-id="subtitle">Erfundenes Fallbeispiel: Wie ein Angriff in fünf Schritten abläuft und wo man ihn hätte bremsen können</p>
+    <div class="meta" contenteditable="true" data-id="meta">Gruppe: … · Meilenstein 1 · Vorstellung: 3 Minuten</div>
+  </header>
+
+  <section class="timeline" id="timeline"></section>
+
+  <footer>
+    <h3 contenteditable="true" data-id="takeawayTitle">Kernaussage</h3>
+    <div contenteditable="true" data-id="takeaway">Kein einzelner Schutz hätte alles verhindert. Aber jede Maßnahme hätte die Kette an ihrer Stelle unterbrochen oder den Schaden deutlich verkleinert. Am meisten Wirkung haben getrennte Admin-Konten mit MFA und Backups, die der Angreifer nicht erreichen kann.</div>
+  </footer>
+</main>
+
+<script>
+const DEFAULT_STEPS = [
+  {
+    when:"Montag, 08:14 Uhr", title:"1 · Eintritt",
+    text:"Eine Mitarbeiterin der Buchhaltung erhält eine täuschend echte E-Mail mit dem Betreff „Offene Rechnung März“. Sie öffnet das angehängte Word-Dokument und aktiviert auf Aufforderung die Makros. Dadurch wird unbemerkt ein Schadprogramm geladen, das den Angreifern Fernzugriff auf ihren PC gibt.",
+    measure:"Makros in Dateien aus dem Internet per Gruppenrichtlinie zentral blockieren – dann hätte der Anhang nichts ausführen können.",
+    owner:"…"
+  },
+  {
+    when:"Montag bis Mittwoch", title:"2 · Ausbreitung",
+    text:"Vom infizierten PC aus lesen die Angreifer gespeicherte Zugangsdaten aus, darunter die eines IT-Administrators, der sich dort früher angemeldet hatte. Mit diesem Konto melden sie sich per Fernwartung am Dateiserver und am Domänencontroller an. Nebenbei kopieren sie Kunden- und Personaldaten auf einen externen Server.",
+    measure:"Getrennte Admin-Konten mit Multi-Faktor-Authentifizierung, die nur auf Servern genutzt werden – das gestohlene Passwort allein hätte nicht gereicht.",
+    owner:"…"
+  },
+  {
+    when:"Freitag, 23:40 Uhr", title:"3 · Verschlüsselung",
+    text:"In der Nacht zum Wochenende, wenn niemand arbeitet, starten die Angreifer die Verschlüsselung auf allen erreichbaren Servern und PCs. Auch das Backup-NAS hängt im selben Netz und wird mit verschlüsselt. Am Morgen sind Warenwirtschaft, Dateiablage und Buchhaltung nicht mehr nutzbar.",
+    measure:"Eine Backup-Kopie offline oder unveränderbar (3-2-1-Regel) aufbewahren – so wäre ein sauberer Stand übrig geblieben.",
+    owner:"…"
+  },
+  {
+    when:"Samstag, 07:30 Uhr", title:"4 · Erpressung",
+    text:"Auf allen Bildschirmen erscheint eine Erpressernachricht: 400.000 € in Bitcoin innerhalb von 72 Stunden. Zusätzlich drohen die Täter, die gestohlenen Kundendaten zu veröffentlichen. Die Geschäftsführung weiß zunächst nicht, wen sie anrufen soll und was zu tun ist.",
+    measure:"Ein vorbereiteter und geübter Notfallplan mit Kontakten (IT-Dienstleister, Polizei/ZAC, Datenschutz, Versicherung) – dann wird ruhig und schnell entschieden statt unter Druck.",
+    owner:"…"
+  },
+  {
+    when:"Samstag bis Freitag darauf", title:"5 · Wiederanlauf",
+    text:"Die Muster GmbH zahlt nicht, trennt alle Systeme vom Netz und meldet den Vorfall bei Polizei und Datenschutzbehörde. Die Server werden neu aufgesetzt und aus einem alten Band-Backup wiederhergestellt, dabei gehen neun Tage Daten verloren. Erst nach sechs Tagen läuft die Produktion wieder normal.",
+    measure:"Regelmäßige Wiederherstellungstests mit einer festgelegten Reihenfolge der wichtigsten Systeme – dann wäre der Stillstand deutlich kürzer gewesen.",
+    owner:"…"
+  }
+];
+const STATES = [
+  {k:"open", t:"○ noch offen"},
+  {k:"ok", t:"✓ Maßnahme passt"},
+  {k:"rework", t:"✎ überarbeiten"}
+];
+
+const tl = document.getElementById("timeline");
+function buildSteps(){
+  tl.innerHTML = "";
+  DEFAULT_STEPS.forEach((s,i)=>{
+    const el = document.createElement("article");
+    el.className = "step";
+    el.innerHTML = `
+      <div class="dot">${i+1}</div>
+      <div class="card">
+        <div class="when" contenteditable="true" data-id="s${i}.when"></div>
+        <h2 contenteditable="true" data-id="s${i}.title"></h2>
+        <p class="text" contenteditable="true" data-id="s${i}.text" data-ph="2–3 Sätze zum Ablauf …"></p>
+        <div class="measure"><span class="lbl">Maßnahme, die den Schaden begrenzt hätte</span>
+          <div contenteditable="true" data-id="s${i}.measure" data-ph="Maßnahme …"></div></div>
+        <div class="owner">Verfasst von: <span contenteditable="true" data-id="s${i}.owner"></span></div>
+        <div class="review">
+          <div class="row">Geprüft von: <span contenteditable="true" data-id="s${i}.reviewer" data-ph="Name"></span></div>
+          <div class="row">Wirkt die Maßnahme genau hier?
+            <button class="badge" data-id="s${i}.state" data-state="open">○ noch offen</button></div>
+          <div class="note" contenteditable="true" data-id="s${i}.note" data-ph="Anmerkung zur Prüfung …"></div>
+        </div>
+      </div>`;
+    tl.appendChild(el);
+    ["when","title","text","measure","owner"].forEach(f=>{
+      el.querySelector(`[data-id="s${i}.${f}"]`).textContent = s[f];
+    });
+  });
+}
+
+// ---------- Speichern ----------
+const KEY = "muster-gmbh-ransomware-zeitleiste-v1";
+const statusEl = document.getElementById("status");
+function collect(){
+  const d = {};
+  document.querySelectorAll("[contenteditable][data-id]").forEach(e=>d[e.dataset.id]=e.innerText);
+  document.querySelectorAll(".badge[data-id]").forEach(b=>d[b.dataset.id]=b.dataset.state);
+  return d;
+}
+function apply(d){
+  if(!d) return;
+  document.querySelectorAll("[contenteditable][data-id]").forEach(e=>{ if(d[e.dataset.id]!==undefined) e.innerText=d[e.dataset.id]; });
+  document.querySelectorAll(".badge[data-id]").forEach(b=>{ if(d[b.dataset.id]) setBadge(b,d[b.dataset.id]); });
+}
+function setBadge(b,k){ const s=STATES.find(x=>x.k===k)||STATES[0]; b.dataset.state=s.k; b.textContent=s.t; }
+let t;
+function save(){
+  clearTimeout(t);
+  t=setTimeout(()=>{
+    try{ localStorage.setItem(KEY, JSON.stringify({ts:Date.now(), data:collect()})); statusEl.textContent="Gespeichert "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}); }
+    catch(e){ statusEl.textContent="Nicht automatisch gespeichert – bitte „Als HTML speichern“ nutzen"; }
+  },300);
+}
+
+// Startzustand: in die Datei eingebetteter Stand, ggf. überschrieben durch neueren Browser-Stand
+document.body.classList.add("editing");document.body.classList.remove("hide-review");
+document.querySelectorAll("[data-id][contenteditable]").forEach(e=>e.contentEditable="true");
+buildSteps();
+const embedded = window.__EMBEDDED__ || null;
+if(embedded) apply(embedded.data);
+try{
+  const stored = JSON.parse(localStorage.getItem(KEY)||"null");
+  if(stored && (!embedded || stored.ts > embedded.ts)) apply(stored.data);
+}catch(e){}
+
+document.addEventListener("input", e=>{ if(e.target.closest("[contenteditable]")) save(); });
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".badge"); if(!b) return;
+  const i = STATES.findIndex(s=>s.k===b.dataset.state);
+  setBadge(b, STATES[(i+1)%STATES.length].k); save();
+});
+// Beim Einfügen nur reinen Text übernehmen
+document.addEventListener("paste", e=>{
+  if(!e.target.closest("[contenteditable]")) return;
+  e.preventDefault();
+  document.execCommand("insertText", false, (e.clipboardData||window.clipboardData).getData("text/plain"));
+});
+
+// ---------- Toolbar ----------
+const btnEdit=document.getElementById("btnEdit");
+btnEdit.onclick=()=>{
+  const on=!document.body.classList.toggle("editing") ? false : true;
+  btnEdit.classList.toggle("on",on);
+  document.querySelectorAll("[data-id][contenteditable]").forEach(e=>e.contentEditable=on?"true":"false");
+};
+const btnReview=document.getElementById("btnReview");
+btnReview.onclick=()=>{ const hidden=document.body.classList.toggle("hide-review"); btnReview.classList.toggle("on",!hidden); };
+document.getElementById("btnPrint").onclick=()=>window.print();
+document.getElementById("btnReset").onclick=()=>{
+  if(!confirm("Alle Änderungen verwerfen und den Ausgangstext wiederherstellen?")) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  buildSteps(); location.reload();
+};
+document.getElementById("btnSave").onclick=()=>{
+  const snap = {ts:Date.now(), data:collect()};
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll("script[data-embedded]").forEach(s=>s.remove());
+  const s = document.createElement("script"); s.setAttribute("data-embedded","");
+  s.textContent = "window.__EMBEDDED__="+JSON.stringify(snap).replace(/</g,"\\u003c")+";";
+  clone.querySelector("head").appendChild(s);
+  const html = "<!DOCTYPE html>\n"+clone.outerHTML;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html],{type:"text/html"}));
+  a.download = "ransomware-zeitleiste-muster-gmbh.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  statusEl.textContent="Als Datei gespeichert";
+};
+
+// ---------- 3-Minuten-Timer ----------
+const timerEl=document.getElementById("timer"), btnTimer=document.getElementById("btnTimer");
+let left=180, iv=null;
+function draw(){ const a=Math.abs(left); timerEl.textContent=(left<0?"−":"")+Math.floor(a/60)+":"+String(a%60).padStart(2,"0");
+  timerEl.className="timer"+(left<0?" over":left<=30?" warn":""); }
+btnTimer.onclick=()=>{
+  if(iv){ clearInterval(iv); iv=null; btnTimer.textContent="▶ Timer"; return; }
+  if(left<=-600) left=180;
+  iv=setInterval(()=>{ left--; draw(); },1000); btnTimer.textContent="❚❚ Pause";
+};
+timerEl.ondblclick=()=>{ clearInterval(iv); iv=null; left=180; draw(); btnTimer.textContent="▶ Timer"; };
+timerEl.title="Doppelklick: auf 3:00 zurücksetzen";
+draw();
+</script>
+</body>
+</html>
